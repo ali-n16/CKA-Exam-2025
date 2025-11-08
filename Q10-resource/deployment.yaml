@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wordpress
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: wordpress
+  template:
+    metadata:
+      labels:
+        app: wordpress
+    spec:
+      initContainers:
+      - name: init-wordpress
+        image: busybox
+        command: [ "sh", "-c", "echo Initializing && sleep 5" ]
+        # resources:
+        #   requests:
+        #     memory: "4550Mi"
+        #     cpu: "2000m"
+      containers:
+      - name: wordpress
+        image: wordpress:latest
+        ports:
+        - containerPort: 80
+        # resources:
+        #   requests:
+        #     memory: "4550Mi"
+        #     cpu: "2000m"
+        # Jaydemy https://www.youtube.com/watch?v=_F3EaiQvG3Q&list=PLSsEvm2nF_8nGkhMyD1sq-DqjwQq8fAii&index=7

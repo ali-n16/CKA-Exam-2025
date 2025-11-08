@@ -1,0 +1,5 @@
+  cpu:                8
+  ephemeral-storage:  70908508Ki 
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16135188Ki (16000Mi)

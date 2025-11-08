@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+---
+
+
+# kubectl apply -f "https://github.com/argoproj/argo-cd/manifests/crds?ref=v2.13.0"
+
+# helm repo add argo https://argoproj.github.io/argo-helm
+
+# helm template argocd argo/argo-cd --version 7.7.3 --namespace argocd --set crds.install=false > argo-helm.yaml
+# helm install argocd argo/argo-cd --version 7.7.3 --namespace argocd --set crds.install=false
+
+#jaydemy https://www.youtube.com/watch?v=aEH3VVE5xgs&list=PLSsEvm2nF_8nGkhMyD1sq-DqjwQq8fAii&index=14
+

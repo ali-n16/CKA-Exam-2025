@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sound-repeater
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: echoserver
+  name: echoserver
+  namespace: sound-repeater
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: echoserver
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: echoserver
+    spec:
+      containers:
+      - image: nginx:stable
+        name: nginx
+        ports:
+        - containerPort: 8080
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: echoserver-service
+  namespace: sound-repeater
+spec:
+  selector:
+    app: echoserver
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
+
+# Do a rolling restart or scale down to 0 then scale back up 
+#jaydemy https://www.youtube.com/watch?v=r3iB-Of9IAU&list=PLSsEvm2nF_8nGkhMyD1sq-DqjwQq8fAii&index=6

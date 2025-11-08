@@ -1,0 +1,21 @@
+- lets pods communicate with each other - support network-polcy enforcement
+- install calico 
+
+Step 1:
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/tigera-operator.yaml
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/custom-resources.yaml
+
+step 2: 
+# download custom resrouces to match pod PodCIDR
+curl -o custom-resource.yaml https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/custom-resources.yaml
+
+Step 3:
+edit the CIDR in the custom-resource.yaml file >  spec.calicoNetwork.ipPools.cidr
+
+Step 4:
+kubectl apply -f custom-resource.yaml
+
+Step 5:
+delete any terminating pods, make sure coredns pods are running 
+
+#jaydemy https://www.youtube.com/watch?v=lvdpk0_Giy4

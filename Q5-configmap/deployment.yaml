@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 443
+        volumeMounts:
+        - name: config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        - name: certs
+          mountPath: /etc/nginx/certs
+      volumes:
+      - name: config
+        configMap:
+          name: nginx-config
+      - name: certs
+        secret:
+          secretName: nginx-tls
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+data:
+  nginx.conf: |
+    events {}
+    http {
+      server {
+        listen 443 ssl;
+        server_name example.com;
+        ssl_certificate /etc/nginx/certs/tls.crt;
+        ssl_certificate_key /etc/nginx/certs/tls.key;
+        ssl_protocols TLSv1.2 TLSv1.3; # Initial config supports both
+        location / {
+          root /usr/share/nginx/html;
+          index index.html;
+        }
+      }
+    }
+immutable: true
+
+#jaydemy https://www.youtube.com/watch?v=NomTKaG00mE&list=PLSsEvm2nF_8nGkhMyD1sq-DqjwQq8fAii&index=19
+
+# edit the configmap then restart the deployment

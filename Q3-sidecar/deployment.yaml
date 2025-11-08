@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: synergy-leverager
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synergy-leverager
+  namespace: synergy-leverager
+spec:
+  selector:
+    matchLabels:
+      app: synergy-leverager
+  template:
+    metadata:
+      labels:
+        app: synergy-leverager
+    spec:
+      # volumes:
+      # - name: log-volume
+      #   emptyDir: {}
+      containers:
+      - name: nginx
+        image: nginx:stable
+        command: [ 'sh', '-c', 'while true; do echo "logging" >> /var/log/logs.txt; sleep 1; done' ]
+        # volumeMounts:
+        # - mountPath: /var/log
+        #   name: log-volume
+        # - name: sidecar
+        #   image: nginx:stable
+        #   command: [ 'sh', '-c', 'tail -F /var/log/logs.txt' ]
+        #   volumeMounts:
+        #   - mountPath: /var/log
+        #     name: log-volume
